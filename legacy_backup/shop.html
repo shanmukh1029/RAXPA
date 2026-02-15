@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Shop All - Verdant</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&amp;family=Noto+Sans:wght@400;500;600&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#11d411",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102210",
+                        "jet-black": "#111811",
+                        "petal-white": "#fcfdfc"
+                    },
+                    fontFamily: {
+                        "display": ["Noto Serif", "serif"],
+                        "sans": ["Noto Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    keyframes: {
+                        'fade-in-up': {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        'parallax-drift': {
+                            '0%': { transform: 'translateY(0) scale(1.1)' },
+                            '100%': { transform: 'translateY(-20px) scale(1.1)' },
+                        },
+                        'soft-pulse': {
+                            '0%, 100%': { boxShadow: '0 0 0 0 rgba(17, 212, 17, 0.4)' },
+                            '50%': { boxShadow: '0 0 0 8px rgba(17, 212, 17, 0)' },
+                        },
+                        'stagger-reveal': {
+                            '0%': { opacity: '0', transform: 'translateY(10px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        'leaf-shiver': {
+                            '0%, 100%': { transform: 'rotate(0deg)' },
+                            '25%': { transform: 'rotate(2deg)' },
+                            '75%': { transform: 'rotate(-2deg)' },
+                        }
+                    },
+                    animation: {
+                        'fade-in-up': 'fade-in-up 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards',
+                        'fade-in-up-delay': 'fade-in-up 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.3s forwards',
+                        'parallax-slow': 'parallax-drift 10s ease-in-out infinite alternate',
+                        'pulse-glow': 'soft-pulse 3s infinite',
+                        'reveal-1': 'stagger-reveal 0.8s ease-out 0.2s forwards',
+                        'reveal-2': 'stagger-reveal 0.8s ease-out 0.4s forwards',
+                        'reveal-3': 'stagger-reveal 0.8s ease-out 0.6s forwards',
+                        'reveal-4': 'stagger-reveal 0.8s ease-out 0.8s forwards',
+                        'hover-shiver': 'leaf-shiver 2s ease-in-out infinite',
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Noto Serif', serif;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #fcfdfc;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #11d411;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0eb30e;
+        }
+    </style>
+</head>
+
+<body class="bg-petal-white dark:bg-background-dark text-jet-black dark:text-white antialiased overflow-x-hidden">
+    <header
+        class="sticky top-0 z-50 w-full border-b border-black/5 bg-petal-white/80 dark:bg-background-dark/80 backdrop-blur-md px-6 lg:px-20 py-4 transition-all duration-300">
+        <div class="max-w-[1440px] mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-12">
+                <a class="flex items-center gap-2 group" href="index.html">
+                    <span
+                        class="material-symbols-outlined text-primary text-3xl transition-transform duration-500 group-hover:rotate-12">filter_vintage</span>
+                    <span class="text-xl font-bold tracking-tighter uppercase">Verdant</span>
+                </a>
+                <nav class="hidden md:flex items-center gap-8">
+                    <a class="text-xs font-semibold uppercase tracking-widest hover:text-primary transition-colors duration-300 relative after:content-[''] after:absolute after:w-0 after:h-px after:bg-primary after:left-0 after:-bottom-1 after:transition-all after:duration-300 hover:after:w-full"
+                        href="shop.html">Shop All</a>
+
+                    <a class="text-xs font-semibold uppercase tracking-widest hover:text-primary transition-colors duration-300 relative after:content-[''] after:absolute after:w-0 after:h-px after:bg-primary after:left-0 after:-bottom-1 after:transition-all after:duration-300 hover:after:w-full"
+                        href="#">Rare Finds</a>
+                    <a class="text-xs font-semibold uppercase tracking-widest hover:text-primary transition-colors duration-300 relative after:content-[''] after:absolute after:w-0 after:h-px after:bg-primary after:left-0 after:-bottom-1 after:transition-all after:duration-300 hover:after:w-full"
+                        href="index.html#services">Services</a>
+                    <a class="text-xs font-semibold uppercase tracking-widest hover:text-primary transition-colors duration-300 relative after:content-[''] after:absolute after:w-0 after:h-px after:bg-primary after:left-0 after:-bottom-1 after:transition-all after:duration-300 hover:after:w-full"
+                        href="index.html#testimonials">Stories</a>
+                </nav>
+            </div>
+            <div class="flex items-center gap-6">
+                <div
+                    class="hidden sm:flex items-center bg-black/5 dark:bg-white/5 rounded-full px-4 py-1.5 focus-within:ring-1 focus-within:ring-primary/50 transition-all duration-300">
+                    <span class="material-symbols-outlined text-sm opacity-50">search</span>
+                    <input
+                        class="bg-transparent border-none focus:ring-0 text-sm w-32 lg:w-48 placeholder:text-black/40 transition-all"
+                        placeholder="Search cultivars..." type="text" />
+                </div>
+                <button onclick="openCart()" class="flex items-center gap-1 group relative">
+                    <span
+                        class="material-symbols-outlined transition-transform duration-300 group-hover:scale-110">shopping_bag</span>
+                    <span id="cart-count"
+                        class="text-[10px] font-bold bg-primary text-white rounded-full size-4 flex items-center justify-center absolute -top-1 -right-2 animate-bounce">0</span>
+                </button>
+                <button class="md:hidden material-symbols-outlined">menu</button>
+            </div>
+        </div>
+    </header>
+    <main class="max-w-[1440px] mx-auto">
+        <section
+            class="relative min-h-[40vh] flex flex-col items-center justify-center px-6 py-12 text-center bg-background-light/50">
+            <div class="z-10 max-w-4xl">
+                <p class="text-xs font-bold uppercase tracking-[0.4em] mb-6 text-primary animate-fade-in-up">Complete
+                    Catalogue</p>
+                <h1 class="text-5xl md:text-7xl font-display font-medium leading-[1.1] tracking-tight mb-8 animate-fade-in-up"
+                    style="animation-delay: 0.1s;">
+                    Shop All
+                </h1>
+                <p class="text-lg md:text-xl max-w-xl mx-auto mb-10 opacity-80 font-serif italic animate-fade-in-up"
+                    style="animation-delay: 0.2s;">
+                    Explore our entire selection of premium botanicals, curated for every space and style.
+                </p>
+            </div>
+        </section>
+
+        <section class="px-6 lg:px-20 py-24" id="products">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-16">
+                <!-- Products will be injected here via JS -->
+            </div>
+        </section>
+
+        <footer class="bg-primary text-white pt-24 pb-12 px-6 lg:px-20">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+                <div class="md:col-span-2">
+                    <a class="flex items-center gap-2 mb-6" href="#">
+                        <span class="material-symbols-outlined text-3xl">filter_vintage</span>
+                        <span class="text-xl font-bold tracking-tighter uppercase">Verdant</span>
+                    </a>
+                    <p class="font-serif italic opacity-80 max-w-sm">Cultivating connections between people and plants
+                        since 1994. Every specimen is hand-selected for health and beauty.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold uppercase tracking-widest text-xs mb-6 opacity-60">Explore</h4>
+                    <div class="flex flex-col gap-4 text-sm opacity-80">
+                        <a class="hover:text-white transition-colors" href="index.html">Home</a>
+                        <a class="hover:text-white transition-colors" href="shop.html">Shop All</a>
+                        <a class="hover:text-white transition-colors" href="index.html#services">Services</a>
+                        <a class="hover:text-white transition-colors" href="index.html#testimonials">Stories</a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-bold uppercase tracking-widest text-xs mb-6 opacity-60">Visit Us</h4>
+                    <div class="flex flex-col gap-4 text-sm opacity-80">
+                        <p>123 Botanical Ave<br>Seattle, WA 98101</p>
+                        <div class="flex gap-8">
+                            <span class="hover:text-white transition-colors cursor-default">New York</span>
+                            <span class="hover:text-white transition-colors cursor-default">London</span>
+                            <span class="hover:text-white transition-colors cursor-default">Tokyo</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu"
+        class="fixed inset-0 z-[60] bg-white/95 backdrop-blur-xl transform translate-x-full transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] flex flex-col justify-center items-center">
+        <button id="close-menu" class="absolute top-6 right-6 p-2 rounded-full hover:bg-black/5 transition-colors">
+            <span class="material-symbols-outlined text-3xl">close</span>
+        </button>
+        <nav class="flex flex-col gap-8 text-center">
+            <a class="text-3xl font-display font-medium hover:text-primary transition-colors duration-300"
+                href="shop.html">Shop All</a>
+            <a class="text-3xl font-display font-medium hover:text-primary transition-colors duration-300" href="#">Rare
+                Finds</a>
+            <a class="text-3xl font-display font-medium hover:text-primary transition-colors duration-300"
+                href="index.html#services">Services</a>
+            <a class="text-3xl font-display font-medium hover:text-primary transition-colors duration-300"
+                href="index.html#testimonials">Stories</a>
+            <div class="w-12 h-px bg-black/10 mx-auto my-4"></div>
+            <a class="text-xl font-serif italic opacity-60 hover:opacity-100 transition-opacity"
+                href="collection.html?id=indoor">Indoor</a>
+            <a class="text-xl font-serif italic opacity-60 hover:opacity-100 transition-opacity"
+                href="collection.html?id=outdoor">Outdoor</a>
+        </nav>
+    </div>
+
+    <!-- Cart Drawer -->
+    <div id="cart-overlay" class="fixed inset-0 bg-black/20 z-[70] hidden backdrop-blur-sm transition-opacity"></div>
+    <div id="cart-drawer"
+        class="fixed top-0 right-0 h-full w-full sm:w-[400px] bg-white z-[80] shadow-2xl transform translate-x-full transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] flex flex-col">
+        <div class="p-6 border-b border-black/5 flex justify-between items-center bg-petal-white">
+            <h2 class="font-display text-2xl">Your Cart</h2>
+            <button id="close-cart" class="p-2 hover:bg-black/5 rounded-full transition-colors">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+        </div>
+        <div id="cart-items" class="flex-1 overflow-y-auto p-6 flex flex-col gap-4">
+            <!-- Items injected via JS -->
+            <div class="flex flex-col items-center justify-center h-full opacity-40">
+                <span class="material-symbols-outlined text-4xl mb-2">shopping_basket</span>
+                <p>Your cart is empty</p>
+            </div>
+        </div>
+        <div class="p-6 border-t border-black/5 bg-petal-white">
+            <div class="flex justify-between items-center mb-4">
+                <span class="font-serif italic opacity-60">Subtotal</span>
+                <span id="cart-subtotal" class="font-bold text-lg">$0.00</span>
+            </div>
+            <button
+                class="w-full bg-primary text-white py-4 rounded-lg font-bold hover:bg-primary/90 transition-colors shadow-lg shadow-primary/20">
+                Checkout
+            </button>
+        </div>
+    </div>
+
+    <script src="js/products.js"></script>
+    <script src="js/cart.js"></script>
+    <script>
+        // Aggregate all products
+        const allProducts = Object.values(collectionsData).flatMap(collection => collection.products);
+
+        // Update Product Grid
+        const gridContainer = document.querySelector('.grid.grid-cols-1.md\\:grid-cols-2.lg\\:grid-cols-3');
+        if (gridContainer) {
+            gridContainer.innerHTML = ''; // Clear existing items
+
+            allProducts.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'group cursor-pointer opacity-0 animate-fade-in-up';
+                productCard.style.animationDelay = `${Math.random() * 0.5}s`; // Random stagger
+
+                const tagHtml = product.tag ?
+                    `<div class="absolute top-4 right-4 z-10">
+                            <span class="bg-white/90 backdrop-blur-sm text-jet-black text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">${product.tag}</span>
+                        </div>` : '';
+
+                productCard.innerHTML = `
+                        <div class="aspect-[3/4] overflow-hidden rounded-xl bg-gray-100 mb-6 relative group">
+                            <img src="${product.image}" 
+                                 alt="${product.name}" 
+                                 loading="lazy"
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out">
+                             ${tagHtml}
+                             <div class="absolute inset-x-0 bottom-0 p-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                                <button onclick="addToCart('${product.id}'); event.stopPropagation();" class="w-full bg-white/95 backdrop-blur-sm text-jet-black py-3 rounded-lg font-bold hover:bg-primary hover:text-white transition-all shadow-lg transform translate-y-4 group-hover:translate-y-0 duration-300">
+                                    Add to Cart
+                                </button>
+                             </div>
+                        </div>
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="font-display text-xl mb-1 group-hover:text-primary transition-colors">${product.name}</h3>
+                                <p class="text-sm opacity-60 font-serif italic">${product.desc}</p>
+                            </div>
+                            <span class="font-bold text-lg">${product.price}</span>
+                        </div>
+                    `;
+                gridContainer.appendChild(productCard);
+            });
+        }
+
+        // Mobile Menu Logic
+        const menuBtn = document.querySelector('.md\\:hidden');
+        const closeBtn = document.getElementById('close-menu');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuLinks = mobileMenu.querySelectorAll('a');
+
+        function toggleMenu() {
+            mobileMenu.classList.toggle('translate-x-full');
+            document.body.classList.toggle('overflow-hidden');
+        }
+
+        if (menuBtn) menuBtn.addEventListener('click', toggleMenu);
+        if (closeBtn) closeBtn.addEventListener('click', toggleMenu);
+
+        menuLinks.forEach(link => {
+            link.addEventListener('click', toggleMenu);
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Architectural Indoor Collection - Verdant</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&amp;family=Noto+Sans:wght@400;500;600&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#11d411",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102210",
+                        "jet-black": "#111811",
+                        "petal-white": "#fcfdfc"
+                    },
+                    fontFamily: {
+                        "display": ["Noto Serif", "serif"],
+                        "sans": ["Noto Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    keyframes: {
+                        'fade-in-up': {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        'parallax-drift': {
+                            '0%': { transform: 'translateY(0) scale(1.1)' },
+                            '100%': { transform: 'translateY(-20px) scale(1.1)' },
+                        },
+                        'soft-pulse': {
+                            '0%, 100%': { boxShadow: '0 0 0 0 rgba(17, 212, 17, 0.4)' },
+                            '50%': { boxShadow: '0 0 0 8px rgba(17, 212, 17, 0)' },
+                        },
+                        'stagger-reveal': {
+                            '0%': { opacity: '0', transform: 'translateY(10px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        'leaf-shiver': {
+                            '0%, 100%': { transform: 'rotate(0deg)' },
+                            '25%': { transform: 'rotate(2deg)' },
+                            '75%': { transform: 'rotate(-2deg)' },
+                        }
+                    },
+                    animation: {
+                        'fade-in-up': 'fade-in-up 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards',
+                        'fade-in-up-delay': 'fade-in-up 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.3s forwards',
+                        'parallax-slow': 'parallax-drift 10s ease-in-out infinite alternate',
+                        'pulse-glow': 'soft-pulse 3s infinite',
+                        'reveal-1': 'stagger-reveal 0.8s ease-out 0.2s forwards',
+                        'reveal-2': 'stagger-reveal 0.8s ease-out 0.4s forwards',
+                        'reveal-3': 'stagger-reveal 0.8s ease-out 0.6s forwards',
+                        'reveal-4': 'stagger-reveal 0.8s ease-out 0.8s forwards',
+                        'hover-shiver': 'leaf-shiver 2s ease-in-out infinite',
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Noto Serif', serif;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+
+<body class="bg-petal-white dark:bg-background-dark text-jet-black dark:text-white antialiased overflow-x-hidden">
+    <header
+        class="sticky top-0 z-50 w-full border-b border-black/5 bg-petal-white/80 dark:bg-background-dark/80 backdrop-blur-md px-6 lg:px-20 py-4 transition-all duration-300">
+        <div class="max-w-[1440px] mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-12">
+                <a class="flex items-center gap-2 group" href="index.html">
+                    <span
+                        class="material-symbols-outlined text-primary text-3xl transition-transform duration-500 group-hover:rotate-12">filter_vintage</span>
+                    <span class="text-xl font-bold tracking-tighter uppercase">Verdant</span>
+                </a>
+                <nav class="hidden md:flex items-center gap-8">
+                    <a class="text-xs font-semibold uppercase tracking-widest hover:text-primary transition-colors duration-300 relative after:content-[''] after:absolute after:w-0 after:h-px after:bg-primary after:left-0 after:-bottom-1 after:transition-all after:duration-300 hover:after:w-full"
+                        href="shop.html">Shop All</a>
+
+                    <a class="text-xs font-semibold uppercase tracking-widest hover:text-primary transition-colors duration-300 relative after:content-[''] after:absolute after:w-0 after:h-px after:bg-primary after:left-0 after:-bottom-1 after:transition-all after:duration-300 hover:after:w-full"
+                        href="#">Rare Finds</a>
+                    <a class="text-xs font-semibold uppercase tracking-widest hover:text-primary transition-colors duration-300 relative after:content-[''] after:absolute after:w-0 after:h-px after:bg-primary after:left-0 after:-bottom-1 after:transition-all after:duration-300 hover:after:w-full"
+                        href="index.html#services">Services</a>
+                    <a class="text-xs font-semibold uppercase tracking-widest hover:text-primary transition-colors duration-300 relative after:content-[''] after:absolute after:w-0 after:h-px after:bg-primary after:left-0 after:-bottom-1 after:transition-all after:duration-300 hover:after:w-full"
+                        href="index.html#testimonials">Stories</a>
+                </nav>
+            </div>
+            <div class="flex items-center gap-6">
+                <div
+                    class="hidden sm:flex items-center bg-black/5 dark:bg-white/5 rounded-full px-4 py-1.5 focus-within:ring-1 focus-within:ring-primary/50 transition-all duration-300">
+                    <span class="material-symbols-outlined text-sm opacity-50">search</span>
+                    <input
+                        class="bg-transparent border-none focus:ring-0 text-sm w-32 lg:w-48 placeholder:text-black/40 transition-all"
+                        placeholder="Search cultivars..." type="text" />
+                </div>
+                <button onclick="openCart()" class="flex items-center gap-1 group relative">
+                    <span
+                        class="material-symbols-outlined transition-transform duration-300 group-hover:scale-110">shopping_bag</span>
+                    <span id="cart-count"
+                        class="text-[10px] font-bold bg-primary text-white rounded-full size-4 flex items-center justify-center absolute -top-1 -right-2 animate-bounce">0</span>
+                </button>
+                <button class="md:hidden material-symbols-outlined">menu</button>
+            </div>
+        </div>
+    </header>
+    <main class="max-w-[1440px] mx-auto">
+        <section class="relative min-h-[50vh] flex flex-col items-center justify-center px-6 py-24 text-center">
+            <div class="z-10 max-w-4xl">
+                <p class="text-xs font-bold uppercase tracking-[0.4em] mb-6 text-primary animate-fade-in-up">Feature
+                    Collection</p>
+                <h1 class="text-5xl md:text-7xl font-display font-medium leading-[1.1] tracking-tight mb-8 animate-fade-in-up"
+                    style="animation-delay: 0.1s;">
+                    Architectural Indoor
+                </h1>
+                <p class="text-lg md:text-xl max-w-xl mx-auto mb-10 opacity-80 font-serif italic animate-fade-in-up"
+                    style="animation-delay: 0.2s;">
+                    Statement pieces for the modern interior. Hand-selected for structure, form, and resilience.
+                </p>
+            </div>
+        </section>
+
+        <!-- Product Grid -->
+        <section class="px-6 lg:px-20 pb-24">
+            <div class="max-w-[1440px] mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-16">
+
+                <!-- Product 1 -->
+                <div class="group cursor-pointer">
+                    <div class="aspect-[3/4] overflow-hidden rounded-xl bg-gray-100 mb-6 relative">
+                        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcumtwC1yqAnLyu_YEXxka9aFtksxKEtR2PhOJEjdUVkSrKMhBA0I8Lx8XVZ27CMC49Re0aVtTpfTq_2o4keSLdpimF-kpNzliNE4BMwMTCrHgJ8EyXD1Uudi6eHAqp8NJ1ogkZ6jgUXKM_OduXM3dHtOnfg7AD3Pk892ivC1mSTBCw7LFYw2K9Ra0qFM27RJgjY3_R1xCr3TEQCRLdfQh90QnBtl1dlUd-x02QR_yRhK1QJedLGsDcZNBVJFXWLcrVaJodZF1-S64"
+                            alt="Monstera Albo"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out">
+                        <div class="absolute top-4 right-4">
+                            <span
+                                class="bg-white/90 backdrop-blur-sm text-jet-black text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Rare</span>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3 class="font-display text-xl mb-1 group-hover:text-primary transition-colors">Monstera
+                                Albo Borsigiana</h3>
+                            <p class="text-sm opacity-60 font-serif italic">High variegation, rooted</p>
+                        </div>
+                        <span class="font-bold text-lg">$285</span>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="group cursor-pointer">
+                    <div class="aspect-[3/4] overflow-hidden rounded-xl bg-gray-100 mb-6 relative">
+                        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDQq_T9wZ6Xv8_4zJv7_K0L1M2N3O4P5Q6R7S8T9U0V1W2X3Y4Z5a6b7c8d9e0f1g2h3i4j5k6l7m8n9o0p"
+                            alt="Ficus Lyrata"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out">
+                    </div>
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3 class="font-display text-xl mb-1 group-hover:text-primary transition-colors">Ficus
+                                Lyrata "Bambino"</h3>
+                            <p class="text-sm opacity-60 font-serif italic">Compact form, perfect for desktops</p>
+                        </div>
+                        <span class="font-bold text-lg">$45</span>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="group cursor-pointer">
+                    <div class="aspect-[3/4] overflow-hidden rounded-xl bg-gray-100 mb-6 relative">
+                        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuERs_U9v0X1Y2Z3_A4B5C6D7E8F9G0H1I2J3K4L5M6N7O8P9Q0R1S2T3U4V5W6X7Y8Z9a0b1c2d3e4f5g6h"
+                            alt="Strelitzia Nicolai"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out">
+                    </div>
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3 class="font-display text-xl mb-1 group-hover:text-primary transition-colors">Strelitzia
+                                Nicolai</h3>
+                            <p class="text-sm opacity-60 font-serif italic">Giant White Bird of Paradise</p>
+                        </div>
+                        <span class="font-bold text-lg">$120</span>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="group cursor-pointer">
+                    <div class="aspect-[3/4] overflow-hidden rounded-xl bg-gray-100 mb-6 relative">
+                        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuFTt_V0w1X2Y3Z4_A5B6C7D8E9F0G1H2I3J4K5L6M7N8O9P0Q1R2S3T4U5V6W7X8Y9Z0a1b2c3d4e5f6g7h"
+                            alt="Philodendron Pink Princess"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out">
+                        <div class="absolute top-4 right-4">
+                            <span
+                                class="bg-primary/90 backdrop-blur-sm text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Bestseller</span>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3 class="font-display text-xl mb-1 group-hover:text-primary transition-colors">
+                                Philodendron Pink Princess</h3>
+                            <p class="text-sm opacity-60 font-serif italic">Splashed pink variegation</p>
+                        </div>
+                        <span class="font-bold text-lg">$65</span>
+                    </div>
+                </div>
+
+                <!-- Product 5 -->
+                <div class="group cursor-pointer">
+                    <div class="aspect-[3/4] overflow-hidden rounded-xl bg-gray-100 mb-6 relative">
+                        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuGUu_W1x2Y3Z4_A6B7C8D9E0F1G2H3I4J5K6L7M8N9O0P1Q2R3S4T5U6V7W8X9Y0Z1a2b3c4d5e6f7g8h"
+                            alt="Alocasia Polly"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out">
+                    </div>
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3 class="font-display text-xl mb-1 group-hover:text-primary transition-colors">Alocasia
+                                Polly</h3>
+                            <p class="text-sm opacity-60 font-serif italic">African Mask Plant</p>
+                        </div>
+                        <span class="font-bold text-lg">$35</span>
+                    </div>
+                </div>
+
+                <!-- Product 6 -->
+                <div class="group cursor-pointer">
+                    <div class="aspect-[3/4] overflow-hidden rounded-xl bg-gray-100 mb-6 relative">
+                        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuHVv_X2y3Z4_A7B8C9D0E1F2G3H4I5J6K7L8M9N0O1P2Q3R4S5T6U7V8W9X0Y1Z2a3b4c5d6e7f8g9h"
+                            alt="Calathea Orbifolia"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out">
+                    </div>
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3 class="font-display text-xl mb-1 group-hover:text-primary transition-colors">Calathea
+                                Orbifolia</h3>
+                            <p class="text-sm opacity-60 font-serif italic">Large round striped leaves</p>
+                        </div>
+                        <span class="font-bold text-lg">$55</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Keep Footer -->
+        <footer
+            class="bg-gradient-to-b from-background-dark to-black text-white rounded-t-[3rem] lg:rounded-t-[5rem] relative overflow-hidden mt-12">
+            <div class="px-6 lg:px-20 py-32">
+                <div
+                    class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[800px] bg-primary/5 rounded-full blur-[120px] pointer-events-none">
+                </div>
+                <div class="max-w-7xl mx-auto flex flex-col items-center relative z-10 text-center">
+                    <span
+                        class="material-symbols-outlined text-primary text-6xl mb-10 animate-hover-shiver drop-shadow-[0_0_15px_rgba(17,212,17,0.4)]">spa</span>
+                    <h2 class="text-4xl md:text-6xl font-display leading-tight mb-8 max-w-4xl mx-auto">Join our
+                        community of botanical enthusiasts</h2>
+                    <p class="text-xl opacity-70 font-serif italic mb-16 max-w-2xl mx-auto font-light">Receive a
+                        bi-weekly care guide, expert tips, and early access to our rarest arrivals directly to your
+                        inbox.</p>
+                    <form class="w-full max-w-xl mx-auto flex flex-col sm:flex-row gap-4 mb-24">
+                        <div class="relative flex-1">
+                            <input
+                                class="w-full bg-white/5 border border-white/10 rounded-xl focus:ring-2 focus:ring-primary focus:border-primary text-white py-5 px-8 transition-all duration-300 hover:bg-white/10 placeholder:text-white/30 text-lg"
+                                placeholder="Email Address" type="email" />
+                        </div>
+                        <button
+                            class="bg-primary hover:bg-primary/90 text-jet-black font-bold px-10 py-5 rounded-xl transition-all duration-300 shadow-[0_0_20px_rgba(17,212,17,0.3)] hover:shadow-[0_0_30px_rgba(17,212,17,0.5)] transform hover:-translate-y-1 active:scale-95 text-lg">Subscribe</button>
+                    </form>
+                    <div class="w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent mb-20"></div>
+                    <div class="w-full grid grid-cols-2 md:grid-cols-4 gap-12 text-left">
+                        <div class="flex flex-col gap-6">
+                            <h4 class="text-sm font-bold tracking-[0.2em] uppercase text-primary mb-2">Explore</h4>
+                            <a class="hover:text-primary transition-colors duration-300 hover:translate-x-1 inline-block opacity-70 hover:opacity-100"
+                                href="#">Shop All Plants</a>
+                            <a class="hover:text-primary transition-colors duration-300 hover:translate-x-1 inline-block opacity-70 hover:opacity-100"
+                                href="#">New Arrivals</a>
+                            <a class="hover:text-primary transition-colors duration-300 hover:translate-x-1 inline-block opacity-70 hover:opacity-100"
+                                href="#">Rare Finds</a>
+                            <a class="hover:text-primary transition-colors duration-300 hover:translate-x-1 inline-block opacity-70 hover:opacity-100"
+                                href="#">Accessories</a>
+                        </div>
+                        <div class="flex flex-col gap-6">
+                            <h4 class="text-sm font-bold tracking-[0.2em] uppercase text-primary mb-2">Company</h4>
+                            <a class="hover:text-primary transition-colors duration-300 hover:translate-x-1 inline-block opacity-70 hover:opacity-100"
+                                href="#">Our Story</a>
+                            <a class="hover:text-primary transition-colors duration-300 hover:translate-x-1 inline-block opacity-70 hover:opacity-100"
+                                href="#">Sustainability</a>
+                            <a class="hover:text-primary transition-colors duration-300 hover:translate-x-1 inline-block opacity-70 hover:opacity-100"
+                                href="#">Careers</a>
+                            <a class="hover:text-primary transition-colors duration-300 hover:translate-x-1 inline-block opacity-70 hover:opacity-100"
+                                href="#">Journal</a>
+                        </div>
+                        <div class="flex flex-col gap-6">
+                            <h4 class="text-sm font-bold tracking-[0.2em] uppercase text-primary mb-2">Support</h4>
+                            <a class="hover:text-primary transition-colors duration-300 hover:translate-x-1 inline-block opacity-70 hover:opacity-100"
+                                href="index.html#services">Care Guides</a>
+                            <a class="hover:text-primary transition-colors duration-300 hover:translate-x-1 inline-block opacity-70 hover:opacity-100"
+                                href="index.html#faq">Shipping &amp; Returns</a>
+                            <a class="hover:text-primary transition-colors duration-300 hover:translate-x-1 inline-block opacity-70 hover:opacity-100"
+                                href="index.html#faq">FAQ</a>
+                            <a class="hover:text-primary transition-colors duration-300 hover:translate-x-1 inline-block opacity-70 hover:opacity-100"
+                                href="index.html#services">Contact Us</a>
+                        </div>
+                        <div class="flex flex-col gap-6">
+                            <h4 class="text-sm font-bold tracking-[0.2em] uppercase text-primary mb-2">Social</h4>
+                            <a class="hover:text-primary transition-colors duration-300 hover:translate-x-1 inline-block opacity-70 hover:opacity-100"
+                                href="#">Instagram</a>
+                            <a class="hover:text-primary transition-colors duration-300 hover:translate-x-1 inline-block opacity-70 hover:opacity-100"
+                                href="#">Pinterest</a>
+                            <a class="hover:text-primary transition-colors duration-300 hover:translate-x-1 inline-block opacity-70 hover:opacity-100"
+                                href="#">Twitter</a>
+                            <a class="hover:text-primary transition-colors duration-300 hover:translate-x-1 inline-block opacity-70 hover:opacity-100"
+                                href="#">LinkedIn</a>
+                        </div>
+                    </div>
+                    <div
+                        class="mt-24 pt-8 border-t border-white/10 w-full flex flex-col md:flex-row justify-between items-center gap-6 opacity-40 text-[11px] font-bold tracking-[0.2em] uppercase">
+                        <p>© 2024 Verdant Luxury Nursery. All rights reserved.</p>
+                        <div class="flex gap-8">
+                            <span class="hover:text-white transition-colors cursor-default">New York</span>
+                            <span class="hover:text-white transition-colors cursor-default">London</span>
+                            <span class="hover:text-white transition-colors cursor-default">Tokyo</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </main>
+    <script>
+        const collectionsData = {
+            "indoor": {
+                title: "Architectural Indoor",
+                subtitle: "Statement pieces for the modern interior. Hand-selected for structure, form, and resilience.",
+                feature: "Feature Collection",
+                heroImage: "https://lh3.googleusercontent.com/aida-public/AB6AXuBcumtwC1yqAnLyu_YEXxka9aFtksxKEtR2PhOJEjdUVkSrKMhBA0I8Lx8XVZ27CMC49Re0aVtTpfTq_2o4keSLdpimF-kpNzliNE4BMwMTCrHgJ8EyXD1Uudi6eHAqp8NJ1ogkZ6jgUXKM_OduXM3dHtOnfg7AD3Pk892ivC1mSTBCw7LFYw2K9Ra0qFM27RJgjY3_R1xCr3TEQCRLdfQh90QnBtl1dlUd-x02QR_yRhK1QJedLGsDcZNBVJFXWLcrVaJodZF1-S64",
+                products: [
+                    {
+                        name: "Monstera Albo Borsigiana",
+                        desc: "High variegation, rooted",
+                        price: "$285",
+                        image: "https://lh3.googleusercontent.com/aida-public/AB6AXuBcumtwC1yqAnLyu_YEXxka9aFtksxKEtR2PhOJEjdUVkSrKMhBA0I8Lx8XVZ27CMC49Re0aVtTpfTq_2o4keSLdpimF-kpNzliNE4BMwMTCrHgJ8EyXD1Uudi6eHAqp8NJ1ogkZ6jgUXKM_OduXM3dHtOnfg7AD3Pk892ivC1mSTBCw7LFYw2K9Ra0qFM27RJgjY3_R1xCr3TEQCRLdfQh90QnBtl1dlUd-x02QR_yRhK1QJedLGsDcZNBVJFXWLcrVaJodZF1-S64",
+                        tag: "Rare"
+                    },
+                    {
+                        name: "Ficus Lyrata \"Bambino\"",
+                        desc: "Compact form, perfect for desktops",
+                        price: "$45",
+                        image: "https://lh3.googleusercontent.com/aida-public/AB6AXuDQq_T9wZ6Xv8_4zJv7_K0L1M2N3O4P5Q6R7S8T9U0V1W2X3Y4Z5a6b7c8d9e0f1g2h3i4j5k6l7m8n9o0p"
+                    },
+                    {
+                        name: "Strelitzia Nicolai",
+                        desc: "Giant White Bird of Paradise",
+                        price: "$120",
+                        image: "https://lh3.googleusercontent.com/aida-public/AB6AXuERs_U9v0X1Y2Z3_A4B5C6D7E8F9G0H1I2J3K4L5M6N7O8P9Q0R1S2T3U4V5W6X7Y8Z9a0b1c2d3e4f5g6h"
+                    },
+                    {
+                        name: "Philodendron Pink Princess",
+                        desc: "Splashed pink variegation",
+                        price: "$65",
+                        image: "https://lh3.googleusercontent.com/aida-public/AB6AXuFTt_V0w1X2Y3Z4_A5B6C7D8E9F0G1H2I3J4K5L6M7N8O9P0Q1R2S3T4U5V6W7X8Y9Z0a1b2c3d4e5f6g7h",
+                        tag: "Bestseller"
+                    },
+                    {
+                        name: "Alocasia Polly",
+                        desc: "African Mask Plant",
+                        price: "$35",
+                        image: "https://lh3.googleusercontent.com/aida-public/AB6AXuGUu_W1x2Y3Z4_A6B7C8D9E0F1G2H3I4J5K6L7M8N9O0P1Q2R3S4T5U6V7W8X9Y0Z1a2b3c4d5e6f7g8h"
+                    },
+                    {
+                        name: "Calathea Orbifolia",
+                        desc: "Large round striped leaves",
+                        price: "$55",
+                        image: "https://lh3.googleusercontent.com/aida-public/AB6AXuHVv_X2y3Z4_A7B8C9D0E1F2G3H4I5J6K7L8M9N0O1P2Q3R4S5T6U7V8W9X0Y1Z2a3b4c5d6e7f8g9h"
+                    }
+                ]
+            },
+            "outdoor": {
+                title: "Hardy Outdoor",
+                subtitle: "Resilient species that thrive under the sky. Perfect for patios, balconies, and gardens.",
+                feature: "Garden Collection",
+                heroImage: "https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?q=80&w=2832&auto=format&fit=crop",
+                products: [
+                    {
+                        name: "Japanese Maple 'Bloodgood'",
+                        desc: "Striking red foliage year-round",
+                        price: "$145",
+                        image: "https://images.unsplash.com/photo-1543132715-c2664b4c4832?q=80&w=2670&auto=format&fit=crop",
+                        tag: "Seasonal"
+                    },
+                    {
+                        name: "Olive Tree 'Olea Europaea'",
+                        desc: "Symbol of peace and longevity",
+                        price: "$110",
+                        image: "https://images.unsplash.com/photo-1563245464-90aa3ff3439b?q=80&w=2670&auto=format&fit=crop"
+                    },
+                    {
+                        name: "Lavender 'Munstead'",
+                        desc: "Fragrant and pollinator-friendly",
+                        price: "$25",
+                        image: "https://images.unsplash.com/photo-1502780736173-e380e227d825?q=80&w=2636&auto=format&fit=crop"
+                    },
+                    {
+                        name: "Boxwood Topiary",
+                        desc: "Sculpted for formal elegance",
+                        price: "$85",
+                        image: "https://images.unsplash.com/photo-1628102491629-778571d893a3?q=80&w=2787&auto=format&fit=crop"
+                    },
+                    {
+                        name: "Hydrangea 'Endless Summer'",
+                        desc: "Blooms all season long",
+                        price: "$45",
+                        image: "https://images.unsplash.com/photo-1560733857-4b953d395015?q=80&w=2670&auto=format&fit=crop"
+                    },
+                    {
+                        name: "Agave Americana",
+                        desc: "Dramatic architectural succulent",
+                        price: "$95",
+                        image: "https://images.unsplash.com/photo-1533446979601-209cc28af9e7?q=80&w=2670&auto=format&fit=crop",
+                        tag: "Drought Tolerant"
+                    }
+                ]
+            },
+            "desert": {
+                title: "Desert Gems",
+                subtitle: "Low-maintenance wonders from arid lands. Sculptural forms and unique textures.",
+                feature: "Arid Collection",
+                heroImage: "https://images.unsplash.com/photo-1459156212016-c812468e2115?q=80&w=2805&auto=format&fit=crop",
+                products: [
+                    {
+                        name: "Golden Barrel Cactus",
+                        desc: "Echinocactus grusonii",
+                        price: "$55",
+                        image: "https://images.unsplash.com/photo-1509223197845-458d87318791?q=80&w=2649&auto=format&fit=crop",
+                        tag: "Slow Grower"
+                    },
+                    {
+                        name: "Blue Glow Agave",
+                        desc: "Glowing red margins backlit by sun",
+                        price: "$45",
+                        image: "https://images.unsplash.com/photo-1555547614-2224df06900f?q=80&w=2673&auto=format&fit=crop"
+                    },
+                    {
+                        name: "Bunny Ear Cactus",
+                        desc: "Opuntia microdasys",
+                        price: "$25",
+                        image: "https://images.unsplash.com/photo-1485955900006-10f4d324d411?q=80&w=2672&auto=format&fit=crop"
+                    },
+                    {
+                        name: "Aloe Vera",
+                        desc: "Medicinal and easy to care for",
+                        price: "$20",
+                        image: "https://images.unsplash.com/photo-1628771485078-d421255e4bf5?q=80&w=2670&auto=format&fit=crop"
+                    },
+                    {
+                        name: "Snake Plant 'Laurentii'",
+                        desc: "Indestructible air purifier",
+                        price: "$35",
+                        image: "https://images.unsplash.com/photo-1616690248270-466d713c77d4?q=80&w=2670&auto=format&fit=crop",
+                        tag: "Best for Low Light"
+                    },
+                    {
+                        name: "Echeveria 'Perle von Nurnberg'",
+                        desc: "Rosette with purple/pink hues",
+                        price: "$15",
+                        image: "https://images.unsplash.com/photo-1520302630591-a6e1572c6307?q=80&w=2670&auto=format&fit=crop"
+                    }
+                ]
+            },
+            "textures": {
+                title: "Botanic Textures",
+                subtitle: "A showcase of nature's finest details. Velvety leaves, intricate patterns, and tactile forms.",
+                feature: "Foliage Art",
+                heroImage: "https://images.unsplash.com/photo-1596726649725-d918338901ad?q=80&w=2670&auto=format&fit=crop",
+                products: [
+                    {
+                        name: "Calathea Musaica",
+                        desc: "Network-like mosaic pattern",
+                        price: "$45",
+                        image: "https://images.unsplash.com/photo-1610452392769-90b8f44d186f?q=80&w=2670&auto=format&fit=crop",
+                        tag: "Rare Pattern"
+                    },
+                    {
+                        name: "Alocasia 'Black Velvet'",
+                        desc: "Deep black, velvety leaves",
+                        price: "$55",
+                        image: "https://images.unsplash.com/photo-1616167195825-961456d68378?q=80&w=2666&auto=format&fit=crop"
+                    },
+                    {
+                        name: "Begonia Maculata",
+                        desc: "Polka dot begonia",
+                        price: "$40",
+                        image: "https://images.unsplash.com/photo-1612361490237-775c7fb231d8?q=80&w=2670&auto=format&fit=crop"
+                    },
+                    {
+                        name: "Maidenhair Fern",
+                        desc: "Delicate and airy fronds",
+                        price: "$25",
+                        image: "https://images.unsplash.com/photo-1631481845173-097560416972?q=80&w=2670&auto=format&fit=crop"
+                    },
+                    {
+                        name: "Peperomia 'Watermelon'",
+                        desc: "Leaves resembling watermelon rinds",
+                        price: "$28",
+                        image: "https://images.unsplash.com/photo-1647895240292-bdde1103c62a?q=80&w=2574&auto=format&fit=crop"
+                    },
+                    {
+                        name: "Ficus Elastica 'Tineke'",
+                        desc: "Camouflage variegation",
+                        price: "$48",
+                        image: "https://images.unsplash.com/photo-1610214620021-3973c93ee005?q=80&w=2670&auto=format&fit=crop"
+                    }
+                ]
+            },
+            "vines": {
+                title: "Trailing Vines",
+                subtitle: "Cascading greenery to elevate your space. Perfect for shelves, hanging planters, and vertical gardens.",
+                feature: "Hanging Plants",
+                heroImage: "https://images.unsplash.com/photo-1597055181300-e30ba1546d2d?q=80&w=2787&auto=format&fit=crop",
+                products: [
+                    {
+                        name: "String of Pearls",
+                        desc: "Senecio rowleyanus",
+                        price: "$35",
+                        image: "https://images.unsplash.com/photo-1502970725539-787df0c33a90?q=80&w=2670&auto=format&fit=crop",
+                        tag: "Best Seller"
+                    },
+                    {
+                        name: "Pothos 'Marble Queen'",
+                        desc: "Highly variegated hardy vine",
+                        price: "$25",
+                        image: "https://images.unsplash.com/photo-1596500589255-a083393962d3?q=80&w=2574&auto=format&fit=crop",
+                        tag: "Beginner Friendly"
+                    },
+                    {
+                        name: "Philodendron Brasil",
+                        desc: "Heart-shaped leaves with lime stripe",
+                        price: "$30",
+                        image: "https://images.unsplash.com/photo-1614594975525-e45190c55d0b?q=80&w=2664&auto=format&fit=crop"
+                    },
+                    {
+                        name: "Monstera Adansonii",
+                        desc: "Swiss Cheese Vine",
+                        price: "$45",
+                        image: "https://images.unsplash.com/photo-1615456957582-7232230a1081?q=80&w=2574&auto=format&fit=crop"
+                    },
+                    {
+                        name: "String of Hearts",
+                        desc: "Ceropegia woodii",
+                        price: "$40",
+                        image: "https://images.unsplash.com/photo-1634568652615-5af15444e27f?q=80&w=2370&auto=format&fit=crop"
+                    },
+                    {
+                        name: "Hoya Carnosa 'Compacta'",
+                        desc: "Hindu Rope Plant",
+                        price: "$55",
+                        image: "https://images.unsplash.com/photo-1649984649495-947b1c312788?q=80&w=2574&auto=format&fit=crop"
+                    }
+                ]
+            }
+        };
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const collectionId = urlParams.get('id') || 'indoor';
+        const data = collectionsData[collectionId] || collectionsData['indoor'];
+
+        // Update Header Info
+        document.querySelector('title').innerText = `${data.title} Collection - Verdant`;
+        document.querySelector('.text-5xl.md\\:text-7xl').innerText = data.title;
+        // Handle element targeting robustly
+        const subtitleEl = document.querySelector('.text-lg.md\\:text-xl.max-w-xl.mx-auto') || document.querySelector('.max-w-xl.mx-auto');
+        if (subtitleEl) subtitleEl.innerText = data.subtitle;
+
+        // Using more specific selector for feature tag
+        const featureTag = document.querySelector('p.text-xs.font-bold.uppercase.tracking-\\[0\\.4em\\]');
+        if (featureTag) featureTag.innerText = data.feature;
+
+
+        // Update Product Grid
+        const gridContainer = document.querySelector('.grid.grid-cols-1.md\\:grid-cols-2.lg\\:grid-cols-3');
+        if (gridContainer) {
+            gridContainer.innerHTML = ''; // Clear existing items
+
+            data.products.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'group cursor-pointer';
+                const tagHtml = product.tag ?
+                    `<div class="absolute top-4 right-4">
+                            <span class="bg-white/90 backdrop-blur-sm text-jet-black text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">${product.tag}</span>
+                        </div>` : '';
+
+                productCard.innerHTML = `
+                        <div class="aspect-[3/4] overflow-hidden rounded-xl bg-gray-100 mb-6 relative">
+                            <img src="${product.image}" 
+                                 alt="${product.name}" 
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out">
+                             ${tagHtml}
+                        </div>
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="font-display text-xl mb-1 group-hover:text-primary transition-colors">${product.name}</h3>
+                                <p class="text-sm opacity-60 font-serif italic">${product.desc}</p>
+                            </div>
+                            <span class="font-bold text-lg">${product.price}</span>
+                        </div>
+                    `;
+                gridContainer.appendChild(productCard);
+            });
+        }
+    </script>
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu"
+        class="fixed inset-0 z-[60] bg-white/95 backdrop-blur-xl transform translate-x-full transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] flex flex-col justify-center items-center">
+        <button id="close-menu" class="absolute top-6 right-6 p-2 rounded-full hover:bg-black/5 transition-colors">
+            <span class="material-symbols-outlined text-3xl">close</span>
+        </button>
+        <nav class="flex flex-col gap-8 text-center">
+            <a class="text-3xl font-display font-medium hover:text-primary transition-colors duration-300"
+                href="shop.html">Shop All</a>
+            <a class="text-3xl font-display font-medium hover:text-primary transition-colors duration-300"
+                href="index.html#">Rare Finds</a>
+            <a class="text-3xl font-display font-medium hover:text-primary transition-colors duration-300"
+                href="index.html#services">Services</a>
+            <a class="text-3xl font-display font-medium hover:text-primary transition-colors duration-300"
+                href="index.html#testimonials">Stories</a>
+            <div class="w-12 h-px bg-black/10 mx-auto my-4"></div>
+            <a class="text-xl font-serif italic opacity-60 hover:opacity-100 transition-opacity"
+                href="collection.html?id=indoor">Indoor</a>
+            <a class="text-xl font-serif italic opacity-60 hover:opacity-100 transition-opacity"
+                href="collection.html?id=outdoor">Outdoor</a>
+        </nav>
+    </div>
+
+    <script>
+        const menuBtn = document.querySelector('.md\\:hidden');
+        const closeBtn = document.getElementById('close-menu');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuLinks = mobileMenu.querySelectorAll('a');
+
+        function toggleMenu() {
+            mobileMenu.classList.toggle('translate-x-full');
+            document.body.classList.toggle('overflow-hidden');
+        }
+
+        if (menuBtn) menuBtn.addEventListener('click', toggleMenu);
+        if (closeBtn) closeBtn.addEventListener('click', toggleMenu);
+
+        menuLinks.forEach(link => {
+            link.addEventListener('click', toggleMenu);
+        });
+    </script>
+</body>
+
+</html>
